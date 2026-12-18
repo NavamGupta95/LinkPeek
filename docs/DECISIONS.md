@@ -20,17 +20,17 @@ FINAL decisions are settled; do not reopen them unless you find a concrete techn
 | D13 | Single instance via a named mutex; URL forwarding via a per-user named pipe restricted to the current user; URL validated on both ends. | Handler invocations are separate processes. |
 | D14 | Tray icon via `System.Windows.Forms.NotifyIcon` (no third-party package). | Fewer dependencies. |
 | D15 | Tracking-parameter stripping is a data-driven list in Core with unit tests, including tricky cases (functional params must not be stripped). Do NOT bother stripping `X-Client-Data` (that is a Google Chrome header, not sent by Edge's WebView2). | Correctness. |
+| D16 | Downloads in peek windows are cancelled (`DownloadStarting`) and the user is prompted to open the URL in their main browser. | User decision (Q2). |
+| D17 | `Ctrl+W` closes the peek window. `Esc` never closes the window; `Esc` only exits fullscreen or unfocuses the URL box. | User decision (Q3). |
+| D18 | Peek window default size is 900×650 (remembered in `settings.json`), placed near the cursor and clamped to the monitor's work area so it is never cropped off-screen. | User decision (Q7). |
 
 ## Open questions (ask the user; propose a default but do not assume)
 | # | Question | Proposed default |
 |---|---|---|
 | Q1 | Final app name, icon, licence (MIT / GPL / other) | Keep "LinkPeek" placeholder until told; MIT |
-| Q2 | Downloads in peek windows: cancel + offer "open in main browser", or allow saving to Downloads? | Cancel and offer main browser |
-| Q3 | Esc closes the window. Pages also use Esc (modals, fullscreen). Close only when no fullscreen element and URL box not focused, with a setting to disable? | Yes, with setting |
 | Q4 | x64 only, or also arm64? | x64 first |
 | Q5 | Filter lists: EasyList/EasyPrivacy have licence terms (check before bundling). Bundle a snapshot, download on demand, or write our own small list? | Own small list in M3, evaluate lists in M6 |
 | Q6 | Include reader mode (Mozilla Readability, Apache-2.0) in v1? | Yes if licence check passes |
-| Q7 | Peek window default size/position (near cursor vs centre) and remember size? | ~900x650, near cursor, remember size in settings |
 | Q8 | Distribution: portable zip only, or also an installer? | Portable zip |
 
 ## Corrections to remember (an earlier AI conversation got these wrong)
