@@ -61,7 +61,6 @@ public sealed class JsonSettingsStoreTests : IDisposable
             BlockingEnabled = false,
             SmartScreenEnabled = true,
             DevToolsEnabled = false,
-            CloseOnEscape = false,
             WindowWidth = 100, // out of range -> sanitized to default 900
             WindowHeight = 720,
             RememberWindowSize = false,
@@ -80,7 +79,6 @@ public sealed class JsonSettingsStoreTests : IDisposable
         Assert.False(loaded.BlockingEnabled);
         Assert.True(loaded.SmartScreenEnabled);
         Assert.False(loaded.DevToolsEnabled);
-        Assert.False(loaded.CloseOnEscape);
         Assert.Equal(AppSettings.Default.WindowWidth, loaded.WindowWidth);
         Assert.Equal(720, loaded.WindowHeight);
         Assert.False(loaded.RememberWindowSize);

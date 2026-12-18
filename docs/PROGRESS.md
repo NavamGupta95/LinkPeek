@@ -3,12 +3,13 @@
 Rules: read this FIRST every session; update it LAST every session. Keep it short and current. Newest entry on top of the session log.
 
 ## Current status
-- Current milestone: M1 complete (Core logic + 66 unit tests passing)
-- Open questions blocking work: Q2, Q3, Q7 for M2 (proposed defaults in `docs/DECISIONS.md`).
-- Last known good build: `dotnet build -warnaserror` (0 warnings, 0 errors) and `dotnet test` (66/66 passed) on .NET SDK 10.0.405.
+- Current milestone: M2 implemented (awaiting manual desktop verification; build + 71 unit tests passing)
+- Open questions blocking work: Q5 (for M3 blocking), Q6 (for M5 reader mode), Q1/Q4/Q8 (for M6).
+- Last known good build: `dotnet build -warnaserror` (0 warnings, 0 errors) and `dotnet test --no-build` (71/71 passed) on .NET SDK 10.0.405.
 
 ## Next action (exact)
-Propose the M2 plan (following `docs/ARCHITECTURE.md` milestone numbering + `docs/ROADMAP.md` details, and confirming Q2/Q3/Q7 defaults), wait for user approval where it touches registry/process launching/privacy, then implement.
+1. User runs the M2 manual smoke-test checklist (tray, single-instance pipe, near-cursor clamping, `Ctrl+W`, `Ctrl+L` + `Esc`, download prompt, `Ctrl+Shift+O` promote, register/unregister default browser).
+2. Start M3 (`ARCHITECTURE.md` numbering): `IFilterEngine` + `SimpleFilterEngine`, `WebResourceRequested` interception, cosmetic CSS injection, blocked-count badge, and heavy-page benchmarks.
 
 ## Measurements (fill in as you go)
 - Published exe size (self-contained, single-file, ReadyToRun): ?
@@ -21,6 +22,13 @@ Propose the M2 plan (following `docs/ARCHITECTURE.md` milestone numbering + `doc
 - `Microsoft.NET.Test.Sdk` (`18.13.0`), `xunit` (`2.9.3`), `xunit.runner.visualstudio` (`4.0.2`) (`LinkPeek.Core.Tests`): pure-logic unit testing.
 
 ## Session log
+- **2026-12-18 (M2):**
+  - Pushed initial repo to GitHub (`https://github.com/NavamGupta95/LinkPeek`) on `main`.
+  - Recorded D16–D18 in `docs/DECISIONS.md` (Q2 download prompt, Q3 `Ctrl+W` close / `Esc` only exits fullscreen or unfocuses URL bar, Q7 `900×650` near-cursor clamped to monitor work area).
+  - Core: removed `CloseOnEscape`, added `WindowPlacementCalculator`, `BrowserInfo`, `IRegistryStore`, `DefaultBrowserRegistrar` + unit tests (`71/71` passing).
+  - Platform: added `WindowsRegistryStore`, `SettingsPageLauncher`, `InstalledBrowserDiscovery`, `MainBrowserLauncher`, `SingleInstanceGuard`, `UrlPipeServer`/`UrlPipeClient` (current-user-only ACL), `TrayIconHost` (`NotifyIcon`), and `MonitorHelper`.
+  - App: added `WebViewSession` (pre-warmed spare, stale-session sweep, deny-by-default permissions, `NewWindowRequested`, `DownloadStarting` cancel+prompt, `ProcessFailed` recovery, `ClearBrowsingDataAsync` + `BrowserProcessExited` + folder wipe), `PeekViewModel`, `PeekWindow` (toolbar, shortcuts, clamped near-cursor placement), and `App.xaml.cs` pipeline (`UrlValidator -> TrackingParamStripper -> RuleMatcher -> OpenInMainBrowser | OpenInPeek`).
+  - Verified `dotnet build -warnaserror` (0 warnings, 0 errors) and `dotnet test --no-build` (71/71 passed).
 - **2026-12-18 (M1):**
   - Implemented pure Core logic in `LinkPeek.Core`:
     - `UrlValidator` (`src/LinkPeek.Core/Urls/UrlValidator.cs`): `http`/`https` only, 8192-char cap, pre-trim control-character rejection, userinfo (`http://good.com@evil.com/`) rejection, unicode/IDN host support, normalization.

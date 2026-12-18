@@ -48,11 +48,6 @@ public sealed record AppSettings
     public bool DevToolsEnabled { get; init; } = true;
 
     /// <summary>
-    /// Whether pressing Escape closes the peek window when not in fullscreen or editing the URL.
-    /// </summary>
-    public bool CloseOnEscape { get; init; } = true;
-
-    /// <summary>
     /// Default peek window width in device-independent pixels.
     /// </summary>
     public int WindowWidth { get; init; } = 900;

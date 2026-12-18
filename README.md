@@ -4,8 +4,9 @@ Click a link anywhere on Windows, glance at it in a compact, ad-blocked, InPriva
 
 ## Current Stage
 - **M0 (Scaffold):** Complete — solution layout, `.NET 10` / WPF + `Microsoft.Web.WebView2`, InPrivate per-window session folder (`%LOCALAPPDATA%\LinkPeek\sessions\<guid>`) wiped on close.
-- **M1 (Core Logic):** Complete — `UrlValidator`, `TrackingParamStripper`, `RoutingRule` / `RuleMatcher`, `AppSettings` / `JsonSettingsStore`, and 66 passing xUnit tests.
-- **M2 (Next):** Peek window UX, tray daemon, single-instance named pipe, pre-warmed spare session, default-browser registration, and main-browser promote.
+- **M1 (Core Logic):** Complete — `UrlValidator`, `TrackingParamStripper`, `RoutingRule` / `RuleMatcher`, `AppSettings` / `JsonSettingsStore`, and unit tests.
+- **M2 (Peek Window, Tray & Default Browser):** Implemented (awaiting manual desktop verification) — `WebViewSession` (pre-warmed spare, startup sweep, deny-by-default permissions, download prompt, crash recovery), `PeekWindow` (toolbar, `Ctrl+W`, `Ctrl+L`, `Ctrl+Shift+O`, near-cursor clamped placement), single-instance mutex + per-user named pipe, `NotifyIcon` tray host, HKCU default-browser registrar, and main-browser promote (`71/71` unit tests passing).
+- **M3 (Next):** Request blocking (`IFilterEngine` / `SimpleFilterEngine`), cosmetic CSS injection, and blocked-count badge.
 
 ## Requirements
 - Windows 10 or Windows 11 (x64)
